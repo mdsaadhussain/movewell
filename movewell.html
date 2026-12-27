@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoveWell — PE Inclusion & Wellbeing Platform (Prototype)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            sage: {
+              50: '#f6f8f6',
+              100: '#e3ebe4',
+              200: '#c7d7c9',
+              700: '#3f5e45',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth subtle transitions */
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- ===================================================================== -->
+  <!-- TOP PROTOTYPE DISCLAIMER & SIMULATION BANNER                          -->
+  <!-- ===================================================================== -->
+  <div class="bg-amber-900 text-amber-50 px-4 py-2 text-xs sm:text-sm font-medium border-b border-amber-700">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-amber-950 uppercase tracking-wide">
+          Simulated Prototype
+        </span>
+        <span>
+          <strong>SIMULATED PROTOTYPE DATA — NO REAL STUDENT RECORDS.</strong> Zero personal data collected.
+        </span>
+      </div>
+      <span class="text-amber-200 text-xs hidden md:inline">Foundation Shell v0.1 • Anonymous &amp; Non-Medical</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN NAVIGATION SHELL                                                 -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home Return -->
+      <button
+        type="button"
+        onclick="navigateTo('landing')"
+        class="flex items-center gap-2.5 text-left focus:outline-none focus:ring-2 focus:ring-brand-600 rounded-xl p-1 -ml-1 min-h-[44px]"
+        aria-label="Return to Role Selector Home"
+      >
+        <div class="w-10 h-10 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Inclusive Movement Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 10c4 1.5 12 1.5 16 0M12 11v5m0 0l-3.5 5m3.5-5l3.5 5" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-extrabold text-slate-900 text-base sm:text-lg leading-tight">MoveWell PE</span>
+          <span class="block text-xs text-slate-500 font-medium">Inclusion &amp; Wellbeing Shell</span>
+        </div>
+      </button>
+
+      <!-- Role Switcher Pills -->
+      <nav aria-label="Role Entry Switcher" class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button
+          type="button"
+          id="nav-landing"
+          onclick="navigateTo('landing')"
+          class="px-3 py-2 rounded-xl text-sm font-semibold transition min-h-[44px] text-slate-600 hover:bg-slate-100"
+        >
+          Switch Role
+        </button>
+        <button
+          type="button"
+          id="nav-student"
+          onclick="navigateTo('student')"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition min-h-[44px] text-slate-700 hover:bg-brand-50 hover:text-brand-800"
+        >
+          Student
+        </button>
+        <button
+          type="button"
+          id="nav-teacher"
+          onclick="navigateTo('teacher')"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition min-h-[44px] text-slate-700 hover:bg-brand-50 hover:text-brand-800"
+        >
+          Teacher
+        </button>
+        <button
+          type="button"
+          id="nav-leader"
+          onclick="navigateTo('leader')"
+          class="px-3.5 py-2 rounded-xl text-sm font-semibold transition min-h-[44px] text-slate-700 hover:bg-brand-50 hover:text-brand-800"
+        >
+          School Leader
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- DYNAMIC VIEW CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main id="app-root" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Rendered via JavaScript -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-slate-600">
+      <div>
+        <p class="font-semibold text-slate-800">MoveWell — PE Inclusion &amp; Wellbeing Platform (Research Prototype)</p>
+        <p class="text-xs text-slate-500 mt-0.5">
+          All records, metrics, and check-ins are invented sample data for user-flow validation. No medical advice or personal data storage.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="resetSimulatedData()"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px]"
+        >
+          Reset Sample Data
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- ADAPTIVE DETAILS MODAL (REUSABLE ACROSS ROLES)                        -->
+  <!-- ===================================================================== -->
+  <div
+    id="detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-7 fade-in">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <span id="modal-badge" class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-50 text-brand-800 mb-2"></span>
+          <h2 id="modal-title" class="text-xl sm:text-2xl font-bold text-slate-900"></h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="p-2.5 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 min-w-[44px] min-h-[44px] flex items-center justify-center"
+          aria-label="Close details"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="py-5 space-y-4 text-base text-slate-700 leading-relaxed"></div>
+      <div class="pt-4 border-t border-slate-100 flex justify-end">
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="px-5 py-3 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 min-h-[44px]"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER                                             -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700 text-sm font-medium max-w-md"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT: SEPARATED SAMPLE DATA + STATE + UI RENDERERS       -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONTENT & SAMPLE DATA LAYER (SEPARATED FROM UI RENDERING)
+     * -------------------------------------------------------------------------
+     * Extend grades, activities, wellbeing topics, or school progress here
+     * without touching interface rendering logic.
+     * ALL RECORDS ARE INVENTED / SIMULATED FOR PROTOTYPE PURPOSES ONLY.
+     * =========================================================================
+     */
+    const INITIAL_SAMPLE_DATA = {
+      meta: {
+        prototypeLabel: 'SIMULATED PROTOTYPE DATA — NO REAL STUDENT RECORDS',
+        schoolName: 'Oakridge Community K–12 School (Simulated)',
+        termLabel: 'Term 2 Prototype Snapshot',
+      },
+
+      // Reusable Grade Bands
+      gradeBands: [
+        {
+          id: 'g3-5',
+          label: 'Grades 3–5',
+          ageRange: 'Ages 8–11 • Elementary',
+          focusSummary: 'Playful cooperative movement, rhythm, and basic emotional check-ins.',
+        },
+        {
+          id: 'g6-8',
+          label: 'Grades 6–8',
+          ageRange: 'Ages 11–14 • Middle School',
+          focusSummary: 'Low-pressure skill stations, peer support, and self-paced goal setting.',
+        },
+        {
+          id: 'g9-12',
+          label: 'Grades 9–12',
+          ageRange: 'Ages 14–18 • High School',
+          focusSummary: 'Lifetime movement choices, stress-release routines, and inclusive leadership.',
+        },
+      ],
+
+      // Inclusive PE Activities with Universal Design for Learning (UDL) adaptations
+      activities: [
+        {
+          id: 'act-1',
+          title: 'Circle Rhythm & Pass Relay',
+          gradeBands: ['g3-5', 'g6-8'],
+          duration: '20 mins',
+          inclusionFocus: 'Cooperative & Low-Pressure',
+          summary: 'A non-elimination team passing challenge where groups keep a lightweight foam ball moving to steady music beats.',
+          adaptations: {
+            mobility: 'Can be played seated in a circle or standing; wider spacing and beach balls slow down flight speed.',
+            sensory: 'Optional visual beat lights or soft acoustic drum cues instead of loud whistles.',
+            pacing: 'Self-selected tempo zones (Steady Groove vs. Fast Flow) so every group sets its own rhythm.',
+          },
+          equipment: 'Soft foam balls, floor markers, optional tempo speaker',
+          teacherNote: 'Simulated sample lesson: Eliminates waiting in lines and removes elimination anxiety.',
+        },
+        {
+          id: 'act-2',
+          title: 'Choose-Your-Zone Obstacle Flow',
+          gradeBands: ['g3-5', 'g6-8', 'g9-12'],
+          duration: '25 mins',
+          inclusionFocus: 'Self-Paced & Mobility Adaptive',
+          summary: 'Four open movement stations (balance paths, target tosses, agility loops, stretch islands) where students design their own route.',
+          adaptations: {
+            mobility: 'Wide flat pathways clear for wheelchairs/walkers; seated target toss and upper-body ribbon tasks at every station.',
+            sensory: 'Quiet corner stretch island with low visual clutter and noise-reducing ear defenders available.',
+            pacing: 'No timer countdowns; students rotate whenever ready and track personal effort on a 1–3 effort scale.',
+          },
+          equipment: 'Flat floor tape, beanbags, cones, yoga mats',
+          teacherNote: 'Simulated sample lesson: High autonomy supports neurodivergent learners and varied stamina levels.',
+        },
+        {
+          id: 'act-3',
+          title: 'Sitting Volleyball & Balloon Rally',
+          gradeBands: ['g6-8', 'g9-12'],
+          duration: '30 mins',
+          inclusionFocus: 'Equal-Footing Team Sport',
+          summary: 'Everyone plays seated on gym mats with a lowered net and oversized lightweight ball, leveling the playing field for all bodies.',
+          adaptations: {
+            mobility: 'Played seated by design; bolsters or chair support permitted for core stability.',
+            sensory: 'High-contrast matte balls (yellow/blue) for clear visual tracking; gentle verbal call-outs.',
+            pacing: 'Two-bounce allowance rule keeps rallies longer and reduces sudden sprint pressure.',
+          },
+          equipment: 'Floor mats, low net or ribbon barrier, oversized lightweight volleyball',
+          teacherNote: 'Simulated sample lesson: Builds empathy and shared team strategy without physical height advantage.',
+        },
+        {
+          id: 'act-4',
+          title: 'Trail Walk & Mindful Stride',
+          gradeBands: ['g9-12'],
+          duration: '30 mins',
+          inclusionFocus: 'Lifetime Wellbeing & Stress Relief',
+          summary: 'Guided outdoor or indoor track walk paired with optional conversation prompt cards or solo audio-free reflection.',
+          adaptations: {
+            mobility: 'Accessible paved loop with benches every 100m; wheeling and walking partners move together.',
+            sensory: 'Option to walk in the "Quiet Lane" without conversation prompts.',
+            pacing: 'Comfort-pace walking groups; focus on breathing cadence rather than step count or speed.',
+          },
+          equipment: 'Accessible track/courtyard, laminated conversation prompt cards',
+          teacherNote: 'Simulated sample lesson: Connects everyday movement with mental decompression.',
+        },
+      ],
+
+      // Non-Medical, Supportive Wellbeing & Social-Emotional Modules
+      wellbeingModules: [
+        {
+          id: 'wb-1',
+          title: 'Box Breathing Reset (2-Minute Cooldown)',
+          gradeBands: ['g3-5', 'g6-8', 'g9-12'],
+          category: 'Calm & Focus',
+          duration: '2 mins',
+          prompt: 'Inhale gently for 4 counts, hold for 4, exhale for 4, rest for 4. Trace a square in the air with your finger.',
+          studentTakeaway: 'A simple way to settle your heart rate after active play or before returning to class.',
+          staffGuidance: 'Non-clinical grounding exercise; keep participation opt-in and allow eyes open or downward gaze.',
+        },
+        {
+          id: 'wb-2',
+          title: 'Encouragement Huddle & High-Five Pass',
+          gradeBands: ['g3-5', 'g6-8'],
+          category: 'Belonging & Teamwork',
+          duration: '4 mins',
+          prompt: 'Share one effort you noticed a teammate make today—such as passing to someone new, cheering, or trying a tough station.',
+          studentTakeaway: 'Everyone feels included when we celebrate effort and kindness, not just scoring.',
+          staffGuidance: 'Supports psychological safety in mixed-ability PE groups.',
+        },
+        {
+          id: 'wb-3',
+          title: 'Energy & Comfort Check-In Scale',
+          gradeBands: ['g6-8', 'g9-12'],
+          category: 'Self-Awareness',
+          duration: '3 mins',
+          prompt: 'Notice how your body feels right now: Ready to Move, Steady Pace, or Low Battery. Choose the movement intensity that respects your energy.',
+          studentTakeaway: 'Listening to your body helps you enjoy physical activity sustainably.',
+          staffGuidance: 'Normalizes pacing adjustments without requiring students to disclose personal reasons.',
+        },
+      ],
+
+      // Anonymous Post-Activity Student Check-In Aggregates (Simulated)
+      anonymousCheckIns: {
+        totalResponses: 142,
+        moodCounts: {
+          energized: 58,
+          calm: 49,
+          included: 24,
+          tired: 11,
+        },
+        averageInclusionRating: 4.6, // out of 5
+        recentAnonymousNotes: [
+          {
+            id: 'note-1',
+            gradeBand: 'g6-8',
+            moodLabel: 'Included & Supported',
+            activityName: 'Sitting Volleyball & Balloon Rally',
+            comment: 'Liked that everyone played on the mats together and the two-bounce rule kept the game going.',
+          },
+          {
+            id: 'note-2',
+            gradeBand: 'g3-5',
+            moodLabel: 'Energized',
+            activityName: 'Circle Rhythm & Pass Relay',
+            comment: 'The beach ball option was fun and nobody got eliminated.',
+          },
+          {
+            id: 'note-3',
+            gradeBand: 'g9-12',
+            moodLabel: 'Calm & Refreshed',
+            activityName: 'Trail Walk & Mindful Stride',
+            comment: 'Quiet lane walk helped clear my head before afternoon classes.',
+          },
+        ],
+      },
+
+      // School Leader Simulated Aggregate Metrics
+      schoolProgress: [
+        {
+          gradeBandId: 'g3-5',
+          gradeBandLabel: 'Grades 3–5',
+          simulatedClasses: 6,
+          adaptiveLessonsRun: 18,
+          wellbeingCheckInRate: 88,
+          inclusionComfortScore: 4.7,
+          topFocus: 'Cooperative & Sensory-Friendly Play',
+        },
+        {
+          gradeBandId: 'g6-8',
+          gradeBandLabel: 'Grades 6–8',
+          simulatedClasses: 6,
+          adaptiveLessonsRun: 15,
+          wellbeingCheckInRate: 81,
+          inclusionComfortScore: 4.5,
+          topFocus: 'Low-Pressure Stations & Peer Support',
+        },
+        {
+          gradeBandId: 'g9-12',
+          gradeBandLabel: 'Grades 9–12',
+          simulatedClasses: 8,
+          adaptiveLessonsRun: 14,
+          wellbeingCheckInRate: 76,
+          inclusionComfortScore: 4.6,
+          topFocus: 'Lifetime Movement & Stress Reset',
+        },
+      ],
+    };
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE (IN-MEMORY PROTOTYPE STATE)
+     * =========================================================================
+     */
+    let appData = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+
+    const state = {
+      currentRole: 'landing', // 'landing' | 'student' | 'teacher' | 'leader'
+      selectedGradeBand: 'all', // 'all' | 'g3-5' | 'g6-8' | 'g9-12'
+      studentGradeBand: 'g6-8',
+      studentSelectedMood: '',
+      studentSelectedActivity: 'act-2',
+      studentInclusionStars: 5,
+      studentReflectionText: '',
+      studentSubmitted: false,
+      teacherTab: 'activities', // 'activities' | 'wellbeing' | 'insights' | 'add'
+    };
+
+    /**
+     * =========================================================================
+     * 3. NAVIGATION, MODAL & UTILITY HELPERS
+     * =========================================================================
+     */
+    function navigateTo(role) {
+      state.currentRole = role;
+      updateNavHighlight();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavHighlight() {
+      const roles = ['landing', 'student', 'teacher', 'leader'];
+      roles.forEach((r) => {
+        const btn = document.getElementById(`nav-${r}`);
+        if (!btn) return;
+        if (state.currentRole === r) {
+          btn.className =
+            'px-3.5 py-2 rounded-xl text-sm font-bold transition min-h-[44px] bg-brand-700 text-white shadow-xs';
+        } else {
+          btn.className =
+            'px-3.5 py-2 rounded-xl text-sm font-semibold transition min-h-[44px] text-slate-700 hover:bg-brand-50 hover:text-brand-800';
+        }
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function openActivityModal(activityId) {
+      const act = appData.activities.find((a) => a.id === activityId);
+      if (!act) return;
+
+      const gradeLabels = act.gradeBands
+        .map((id) => appData.gradeBands.find((g) => g.id === id)?.label || id)
+        .join(' • ');
+
+      document.getElementById('modal-badge').textContent = `${gradeLabels} • ${act.duration}`;
+      document.getElementById('modal-title').textContent = act.title;
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-slate-700 font-medium">${escapeHtml(act.summary)}</p>
+
+        <div class="bg-brand-50/70 border border-brand-200 rounded-2xl p-4 space-y-3">
+          <h3 class="font-bold text-brand-900 text-sm uppercase tracking-wide">Inclusive Adaptations (Universal Design)</h3>
+          <div>
+            <span class="font-bold text-slate-900 text-sm">♿ Mobility &amp; Seated Options:</span>
+            <p class="text-sm text-slate-700 mt-0.5">${escapeHtml(act.adaptations.mobility)}</p>
+          </div>
+          <div>
+            <span class="font-bold text-slate-900 text-sm">🎧 Sensory &amp; Communication Options:</span>
+            <p class="text-sm text-slate-700 mt-0.5">${escapeHtml(act.adaptations.sensory)}</p>
+          </div>
+          <div>
+            <span class="font-bold text-slate-900 text-sm">⏱️ Pacing &amp; Energy Options:</span>
+            <p class="text-sm text-slate-700 mt-0.5">${escapeHtml(act.adaptations.pacing)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200">
+            <span class="block text-xs font-bold uppercase text-slate-500">Suggested Equipment</span>
+            <span class="text-slate-800 font-medium mt-1 block">${escapeHtml(act.equipment)}</span>
+          </div>
+          <div class="bg-amber-50/70 rounded-xl p-3.5 border border-amber-200">
+            <span class="block text-xs font-bold uppercase text-amber-800">Simulated Facilitator Note</span>
+            <span class="text-slate-800 font-medium mt-1 block">${escapeHtml(act.teacherNote)}</span>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openWellbeingModal(moduleId) {
+      const mod = appData.wellbeingModules.find((m) => m.id === moduleId);
+      if (!mod) return;
+
+      const gradeLabels = mod.gradeBands
+        .map((id) => appData.gradeBands.find((g) => g.id === id)?.label || id)
+        .join(' • ');
+
+      document.getElementById('modal-badge').textContent = `${mod.category} • ${mod.duration} • ${gradeLabels}`;
+      document.getElementById('modal-title').textContent = mod.title;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
+          <span class="text-xs font-bold uppercase tracking-wide text-sage-700">Guided Activity Prompt</span>
+          <p class="text-lg font-semibold text-slate-900 mt-1.5 leading-snug">“${escapeHtml(mod.prompt)}”</p>
+        </div>
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">Why We Practice This</h4>
+          <p class="text-sm text-slate-700">${escapeHtml(mod.studentTakeaway)}</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600">
+          <strong>Prototype Scope Note:</strong> ${escapeHtml(mod.staffGuidance)} Not medical or clinical advice.
+        </div>
+      `;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function resetSimulatedData() {
+      appData = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+      state.studentSubmitted = false;
+      state.studentSelectedMood = '';
+      state.studentReflectionText = '';
+      renderApp();
+      showToast('Simulated sample records restored to initial prototype state.');
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * =========================================================================
+     * 4. VIEW RENDERERS (LANDING, STUDENT, TEACHER, SCHOOL LEADER)
+     * =========================================================================
+     */
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.currentRole === 'landing') {
+        root.innerHTML = renderLandingView();
+      } else if (state.currentRole === 'student') {
+        root.innerHTML = renderStudentView();
+      } else if (state.currentRole === 'teacher') {
+        root.innerHTML = renderTeacherView();
+      } else if (state.currentRole === 'leader') {
+        root.innerHTML = renderLeaderView();
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4A. LANDING / SIMULATED ROLE ENTRY SELECTOR
+     * ----------------------------------------------------------------------- */
+    function renderLandingView() {
+      return `
+        <div class="fade-in space-y-8">
+          <!-- Hero Intro -->
+          <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-xs">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 text-brand-800 text-xs font-bold mb-4 border border-brand-200">
+                <span>Prototype User Flows • Zero Login Required</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Physical Education Where Every Body &amp; Mind Belongs
+              </h1>
+              <p class="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed">
+                Explore how students, PE teachers, and school leaders use <strong>MoveWell</strong> to adapt physical activities, practice supportive wellbeing routines, and review anonymous inclusion feedback.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-600">
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl font-medium">
+                  ✅ No real student records
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl font-medium">
+                  🔒 Zero personal info fields
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl font-medium">
+                  📱 Mobile-first prototype shell
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Three Role Entry Cards -->
+          <section aria-labelledby="choose-role-heading" class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 id="choose-role-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+                Choose a Simulated Entry Flow
+              </h2>
+              <span class="text-xs font-semibold text-slate-500">1-Tap Instant Entry</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Student Card -->
+              <article class="bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-600 transition p-6 flex flex-col justify-between shadow-xs">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-800 flex items-center justify-center text-2xl mb-4">
+                    👟
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-700">Anonymous Entry</span>
+                  <h3 class="text-xl font-bold text-slate-900 mt-1">Student Flow</h3>
+                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Pick your grade band with zero personal details. Browse inclusive activity options, try a 2-minute calm reset, and share an anonymous check-in.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-600 font-medium">
+                    <li>• No name, email, or student ID</li>
+                    <li>• Mobility, sensory &amp; pacing choices</li>
+                    <li>• Anonymous mood &amp; inclusion reflection</li>
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onclick="navigateTo('student')"
+                  class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm sm:text-base transition min-h-[48px] shadow-xs"
+                >
+                  Enter as Student →
+                </button>
+              </article>
+
+              <!-- Teacher Card -->
+              <article class="bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-600 transition p-6 flex flex-col justify-between shadow-xs">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-2xl mb-4">
+                    📋
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Simulated Staff View</span>
+                  <h3 class="text-xl font-bold text-slate-900 mt-1">PE Teacher Flow</h3>
+                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Filter inclusive lesson plans by grade band, inspect Universal Design adaptations, review anonymous class trends, and add sample activities.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-600 font-medium">
+                    <li>• Ready-to-use adaptive PE cards</li>
+                    <li>• Aggregated anonymous student feedback</li>
+                    <li>• Add new simulated lesson topics</li>
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onclick="navigateTo('teacher')"
+                  class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition min-h-[48px] shadow-xs"
+                >
+                  Enter as Teacher →
+                </button>
+              </article>
+
+              <!-- School Leader Card -->
+              <article class="bg-white rounded-3xl border-2 border-slate-200 hover:border-brand-600 transition p-6 flex flex-col justify-between shadow-xs">
+                <div>
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-2xl mb-4">
+                    📊
+                  </div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Simulated School Snapshot</span>
+                  <h3 class="text-xl font-bold text-slate-900 mt-1">School Leader Flow</h3>
+                  <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    View school-wide inclusion progress across grade bands, adaptive lesson adoption, and anonymized belonging indicators.
+                  </p>
+                  <ul class="mt-4 space-y-1.5 text-xs text-slate-600 font-medium">
+                    <li>• Grade-band equity &amp; comfort overview</li>
+                    <li>• Live simulated check-in totals</li>
+                    <li>• Zero individual student tracking</li>
+                  </ul>
+                </div>
+                <button
+                  type="button"
+                  onclick="navigateTo('leader')"
+                  class="mt-6 w-full py-3.5 px-4 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm sm:text-base transition min-h-[48px] shadow-xs"
+                >
+                  Enter as School Leader →
+                </button>
+              </article>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4B. STUDENT FLOW (ZERO PERSONAL DATA, ANONYMOUS CHECK-IN)
+     * ----------------------------------------------------------------------- */
+    function renderStudentView() {
+      const filteredActivities = appData.activities.filter((a) =>
+        a.gradeBands.includes(state.studentGradeBand)
+      );
+      const filteredModules = appData.wellbeingModules.filter((m) =>
+        m.gradeBands.includes(state.studentGradeBand)
+      );
+
+      const moodOptions = [
+        { key: 'energized', emoji: '⚡', label: 'Energized' },
+        { key: 'calm', emoji: '🌿', label: 'Calm & Steady' },
+        { key: 'included', emoji: '🤝', label: 'Included' },
+        { key: 'tired', emoji: '🔋', label: 'Low Battery' },
+      ];
+
+      return `
+        <div class="fade-in space-y-7">
+          <!-- Student Header Banner -->
+          <section class="bg-brand-800 text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-900/80 text-brand-100 text-xs font-bold border border-brand-600">
+                  100% Anonymous Student Space • No Name or ID Needed
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Welcome to MoveWell PE</h1>
+                <p class="text-brand-100 text-sm sm:text-base mt-1 max-w-2xl">
+                  Pick your grade group below to see activities with options that fit your body, energy, and comfort today.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 1: Grade Band Selector (No Personal Data) -->
+            <div class="mt-6">
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-200 mb-2">
+                Step 1: Choose Your Grade Band
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                ${appData.gradeBands
+                  .map((gb) => {
+                    const active = state.studentGradeBand === gb.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="setStudentGradeBand('${gb.id}')"
+                        class="text-left p-3.5 rounded-2xl border-2 transition min-h-[56px] ${
+                          active
+                            ? 'bg-white text-slate-900 border-amber-300 shadow-sm'
+                            : 'bg-brand-900/50 text-white border-brand-600 hover:bg-brand-700'
+                        }"
+                      >
+                        <span class="block font-bold text-base">${escapeHtml(gb.label)}</span>
+                        <span class="block text-xs ${active ? 'text-slate-600' : 'text-brand-200'}">${escapeHtml(gb.ageRange)}</span>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Inclusive PE Activities for Selected Grade Band -->
+          <section class="space-y-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Step 2: Explore Inclusive Activities</h2>
+              <p class="text-sm text-slate-600">Tap any activity to see seated, quiet, or self-paced ways to participate.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${filteredActivities
+                .map(
+                  (act) => `
+                  <article class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs hover:border-brand-500 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 text-xs font-bold text-brand-700 mb-2">
+                        <span class="bg-brand-50 px-2.5 py-1 rounded-lg">${escapeHtml(act.inclusionFocus)}</span>
+                        <span class="text-slate-500">${escapeHtml(act.duration)}</span>
+                      </div>
+                      <h3 class="text-lg font-bold text-slate-900">${escapeHtml(act.title)}</h3>
+                      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(act.summary)}</p>
+                      <div class="mt-3 flex flex-wrap gap-1.5 text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">♿ Seated/Mobility Option</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">🎧 Sensory Option</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium">⏱️ Own Pace</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="openActivityModal('${act.id}')"
+                      class="mt-5 w-full py-3 px-4 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 font-bold text-sm transition min-h-[44px]"
+                    >
+                      See Ways to Play →
+                    </button>
+                  </article>
+                `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- Step 3: Quick Wellbeing & Cooldown Prompts -->
+          <section class="space-y-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Step 3: Quick Wellbeing &amp; Calm Resets</h2>
+              <p class="text-sm text-slate-600">Short, supportive breathing and teamwork prompts you can try anytime.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${filteredModules
+                .map(
+                  (mod) => `
+                  <article class="bg-sage-50 rounded-2xl border border-sage-200 p-5 flex flex-col justify-between">
+                    <div>
+                      <span class="inline-block text-xs font-bold text-sage-700 bg-white px-2.5 py-1 rounded-lg border border-sage-200">
+                        ${escapeHtml(mod.category)} • ${escapeHtml(mod.duration)}
+                      </span>
+                      <h3 class="text-base font-bold text-slate-900 mt-2.5">${escapeHtml(mod.title)}</h3>
+                      <p class="text-sm text-slate-700 mt-1.5">${escapeHtml(mod.studentTakeaway)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="openWellbeingModal('${mod.id}')"
+                      class="mt-4 w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-sage-100 text-slate-900 border border-sage-200 font-semibold text-sm transition min-h-[44px]"
+                    >
+                      Try Guided Prompt
+                    </button>
+                  </article>
+                `
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <!-- Step 4: Optional Anonymous Post-Activity Check-In -->
+          <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <div class="max-w-2xl">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold mb-2">
+                Anonymous Check-In • No Name or Login Saved
+              </span>
+              <h2 class="text-xl font-bold text-slate-900">Step 4: Optional Anonymous Check-In</h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Your anonymous response helps teachers see how welcoming PE felt today. Teachers only see combined group totals.
+              </p>
+
+              ${
+                state.studentSubmitted
+                  ? `
+                    <div class="mt-5 bg-brand-50 border border-brand-200 rounded-2xl p-5 space-y-3">
+                      <p class="font-bold text-brand-900 text-base">
+                        ✅ Thank you! Your anonymous reflection was added to the simulated class summary.
+                      </p>
+                      <p class="text-sm text-brand-800">
+                        Switch to the <strong>Teacher</strong> or <strong>School Leader</strong> tab in the top bar to see how anonymous totals update without showing any personal identity.
+                      </p>
+                      <button
+                        type="button"
+                        onclick="resetStudentCheckInForm()"
+                        class="px-4 py-2.5 rounded-xl bg-white border border-brand-300 text-brand-900 text-sm font-semibold min-h-[44px]"
+                      >
+                        Submit Another Anonymous Check-In
+                      </button>
+                    </div>
+                  `
+                  : `
+                    <form onsubmit="submitAnonymousStudentCheckIn(event)" class="mt-5 space-y-5">
+                      <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2">
+                          How did movement feel for you today?
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          ${moodOptions
+                            .map((m) => {
+                              const selected = state.studentSelectedMood === m.key;
+                              return `
+                                <button
+                                  type="button"
+                                  onclick="selectStudentMood('${m.key}')"
+                                  class="p-3 rounded-2xl border-2 text-center transition min-h-[68px] flex flex-col items-center justify-center ${
+                                    selected
+                                      ? 'border-brand-700 bg-brand-50 text-brand-900 font-bold'
+                                      : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium'
+                                  }"
+                                >
+                                  <span class="text-2xl mb-1">${m.emoji}</span>
+                                  <span class="text-xs">${m.label}</span>
+                                </button>
+                              `;
+                            })
+                            .join('')}
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label for="student-activity-select" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Which activity did you try?
+                          </label>
+                          <select
+                            id="student-activity-select"
+                            onchange="state.studentSelectedActivity = this.value"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 min-h-[46px]"
+                          >
+                            ${filteredActivities
+                              .map(
+                                (a) =>
+                                  `<option value="${a.id}" ${state.studentSelectedActivity === a.id ? 'selected' : ''}>${escapeHtml(a.title)}</option>`
+                              )
+                              .join('')}
+                          </select>
+                        </div>
+
+                        <div>
+                          <label for="student-inclusion-scale" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            Did the options feel welcoming? (1–5)
+                          </label>
+                          <select
+                            id="student-inclusion-scale"
+                            onchange="state.studentInclusionStars = Number(this.value)"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 min-h-[46px]"
+                          >
+                            <option value="5" ${state.studentInclusionStars === 5 ? 'selected' : ''}>5 — Very welcoming &amp; comfortable</option>
+                            <option value="4" ${state.studentInclusionStars === 4 ? 'selected' : ''}>4 — Mostly welcoming</option>
+                            <option value="3" ${state.studentInclusionStars === 3 ? 'selected' : ''}>3 — Okay / Neutral</option>
+                            <option value="2" ${state.studentInclusionStars === 2 ? 'selected' : ''}>2 — Needed more options</option>
+                            <option value="1" ${state.studentInclusionStars === 1 ? 'selected' : ''}>1 — Felt left out</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label for="student-anon-note" class="block text-sm font-bold text-slate-800 mb-1.5">
+                          Optional anonymous suggestion (please do not write your name)
+                        </label>
+                        <input
+                          id="student-anon-note"
+                          type="text"
+                          maxlength="140"
+                          placeholder="e.g., Loved having a quieter space option..."
+                          value="${escapeHtml(state.studentReflectionText)}"
+                          oninput="state.studentReflectionText = this.value"
+                          class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 min-h-[46px]"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        class="px-6 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm sm:text-base transition min-h-[48px]"
+                      >
+                        Send Anonymous Reflection
+                      </button>
+                    </form>
+                  `
+              }
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function setStudentGradeBand(gbId) {
+      state.studentGradeBand = gbId;
+      const firstAct = appData.activities.find((a) => a.gradeBands.includes(gbId));
+      if (firstAct) state.studentSelectedActivity = firstAct.id;
+      renderApp();
+    }
+
+    function selectStudentMood(moodKey) {
+      state.studentSelectedMood = moodKey;
+      renderApp();
+    }
+
+    function resetStudentCheckInForm() {
+      state.studentSubmitted = false;
+      state.studentSelectedMood = '';
+      state.studentReflectionText = '';
+      renderApp();
+    }
+
+    function submitAnonymousStudentCheckIn(e) {
+      e.preventDefault();
+      const chosenMood = state.studentSelectedMood || 'included';
+      const actObj = appData.activities.find((a) => a.id === state.studentSelectedActivity);
+
+      // Update simulated anonymous aggregates
+      const prevTotal = appData.anonymousCheckIns.totalResponses;
+      const prevAvg = appData.anonymousCheckIns.averageInclusionRating;
+      const newTotal = prevTotal + 1;
+      const newAvg = Number(((prevAvg * prevTotal + state.studentInclusionStars) / newTotal).toFixed(1));
+
+      appData.anonymousCheckIns.totalResponses = newTotal;
+      appData.anonymousCheckIns.averageInclusionRating = newAvg;
+      appData.anonymousCheckIns.moodCounts[chosenMood] =
+        (appData.anonymousCheckIns.moodCounts[chosenMood] || 0) + 1;
+
+      if (state.studentReflectionText.trim()) {
+        const moodLabelsMap = {
+          energized: 'Energized',
+          calm: 'Calm & Steady',
+          included: 'Included & Supported',
+          tired: 'Low Battery',
+        };
+        appData.anonymousCheckIns.recentAnonymousNotes.unshift({
+          id: 'note-' + Date.now(),
+          gradeBand: state.studentGradeBand,
+          moodLabel: moodLabelsMap[chosenMood] || 'Included',
+          activityName: actObj ? actObj.title : 'Inclusive Activity',
+          comment: state.studentReflectionText.trim(),
+        });
+      }
+
+      state.studentSubmitted = true;
+      renderApp();
+      showToast('Anonymous student check-in recorded in simulated totals.');
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4C. TEACHER FLOW (ADAPTIVE LESSONS, ANONYMOUS TRENDS, ADD SIMULATED ITEM)
+     * ----------------------------------------------------------------------- */
+    function renderTeacherView() {
+      const filteredActivities =
+        state.selectedGradeBand === 'all'
+          ? appData.activities
+          : appData.activities.filter((a) => a.gradeBands.includes(state.selectedGradeBand));
+
+      const filteredModules =
+        state.selectedGradeBand === 'all'
+          ? appData.wellbeingModules
+          : appData.wellbeingModules.filter((m) => m.gradeBands.includes(state.selectedGradeBand));
+
+      const ci = appData.anonymousCheckIns;
+
+      return `
+        <div class="fade-in space-y-6">
+          <!-- Teacher Workspace Header -->
+          <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">
+                  Simulated PE Teacher View • Coach Jordan (Demo Profile)
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                  Inclusive Lesson Planner &amp; Anonymous Pulse
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 mt-1">
+                  Adapt activities for mobility, sensory, and pacing diversity—and review aggregated, anonymous student reflections.
+                </p>
+              </div>
+            </div>
+
+            <!-- Sub-navigation Tabs -->
+            <div class="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+              <button
+                type="button"
+                onclick="setTeacherTab('activities')"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] transition ${
+                  state.teacherTab === 'activities'
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }"
+              >
+                Inclusive Activities (${appData.activities.length})
+              </button>
+              <button
+                type="button"
+                onclick="setTeacherTab('wellbeing')"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] transition ${
+                  state.teacherTab === 'wellbeing'
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }"
+              >
+                Wellbeing Prompts (${appData.wellbeingModules.length})
+              </button>
+              <button
+                type="button"
+                onclick="setTeacherTab('insights')"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] transition ${
+                  state.teacherTab === 'insights'
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }"
+              >
+                Anonymous Class Trends (${ci.totalResponses})
+              </button>
+              <button
+                type="button"
+                onclick="setTeacherTab('add')"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold min-h-[44px] transition ${
+                  state.teacherTab === 'add'
+                    ? 'bg-brand-700 text-white'
+                    : 'bg-brand-50 text-brand-900 hover:bg-brand-100'
+                }"
+              >
+                + Add Sample Activity
+              </button>
+            </div>
+          </section>
+
+          <!-- Grade Band Filter Bar (for Activities & Wellbeing tabs) -->
+          ${
+            state.teacherTab === 'activities' || state.teacherTab === 'wellbeing'
+              ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Filter Grade Band:</span>
+                  <button
+                    type="button"
+                    onclick="setSelectedGradeBand('all')"
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[40px] ${
+                      state.selectedGradeBand === 'all'
+                        ? 'bg-brand-700 text-white'
+                        : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                    }"
+                  >
+                    All Grades
+                  </button>
+                  ${appData.gradeBands
+                    .map(
+                      (gb) => `
+                      <button
+                        type="button"
+                        onclick="setSelectedGradeBand('${gb.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[40px] ${
+                          state.selectedGradeBand === gb.id
+                            ? 'bg-brand-700 text-white'
+                            : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                        }"
+                      >
+                        ${escapeHtml(gb.label)}
+                      </button>
+                    `
+                    )
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+
+          <!-- Tab Content -->
+          ${
+            state.teacherTab === 'activities'
+              ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  ${filteredActivities
+                    .map((act) => {
+                      const bands = act.gradeBands
+                        .map((id) => appData.gradeBands.find((g) => g.id === id)?.label || id)
+                        .join(', ');
+                      return `
+                        <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs">
+                          <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-2">
+                              <span class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800">${escapeHtml(bands)}</span>
+                              <span class="text-slate-500">${escapeHtml(act.duration)} • ${escapeHtml(act.inclusionFocus)}</span>
+                            </div>
+                            <h2 class="text-xl font-bold text-slate-900">${escapeHtml(act.title)}</h2>
+                            <p class="text-sm text-slate-600 mt-2">${escapeHtml(act.summary)}</p>
+                            <div class="mt-4 bg-slate-50 rounded-xl p-3.5 space-y-1.5 text-xs text-slate-700 border border-slate-100">
+                              <p><strong>Mobility:</strong> ${escapeHtml(act.adaptations.mobility)}</p>
+                              <p><strong>Sensory:</strong> ${escapeHtml(act.adaptations.sensory)}</p>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onclick="openActivityModal('${act.id}')"
+                            class="mt-5 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm min-h-[44px]"
+                          >
+                            Open Full Adaptation Card
+                          </button>
+                        </article>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+
+          ${
+            state.teacherTab === 'wellbeing'
+              ? `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  ${filteredModules
+                    .map(
+                      (mod) => `
+                      <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs">
+                        <div>
+                          <span class="inline-block px-2.5 py-1 rounded-lg bg-sage-100 text-sage-700 text-xs font-bold">
+                            ${escapeHtml(mod.category)} • ${escapeHtml(mod.duration)}
+                          </span>
+                          <h2 class="text-lg font-bold text-slate-900 mt-3">${escapeHtml(mod.title)}</h2>
+                          <p class="text-sm text-slate-600 mt-2">“${escapeHtml(mod.prompt)}”</p>
+                        </div>
+                        <button
+                          type="button"
+                          onclick="openWellbeingModal('${mod.id}')"
+                          class="mt-5 w-full py-3 px-4 rounded-xl bg-sage-700 hover:bg-slate-800 text-white font-bold text-sm min-h-[44px]"
+                        >
+                          View Facilitator Guide
+                        </button>
+                      </article>
+                    `
+                    )
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+
+          ${
+            state.teacherTab === 'insights'
+              ? `
+                <div class="space-y-6">
+                  <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 font-medium">
+                    🔒 <strong>Privacy Guardrail Active:</strong> All responses below are strictly anonymous and aggregated from simulated entries. Individual students cannot be identified.
+                  </div>
+
+                  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                      <span class="text-xs font-bold uppercase text-slate-500">Anonymous Check-Ins</span>
+                      <p class="text-3xl font-extrabold text-slate-900 mt-1">${ci.totalResponses}</p>
+                      <span class="text-xs text-slate-500">Simulated responses</span>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                      <span class="text-xs font-bold uppercase text-slate-500">Inclusion Comfort</span>
+                      <p class="text-3xl font-extrabold text-brand-700 mt-1">${ci.averageInclusionRating} / 5</p>
+                      <span class="text-xs text-slate-500">Avg. welcoming score</span>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                      <span class="text-xs font-bold uppercase text-slate-500">Energized / Calm</span>
+                      <p class="text-3xl font-extrabold text-slate-900 mt-1">${ci.moodCounts.energized + ci.moodCounts.calm}</p>
+                      <span class="text-xs text-slate-500">Positive energy states</span>
+                    </div>
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                      <span class="text-xs font-bold uppercase text-slate-500">Felt Included</span>
+                      <p class="text-3xl font-extrabold text-slate-900 mt-1">${ci.moodCounts.included}</p>
+                      <span class="text-xs text-slate-500">Selected “Included”</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Recent Anonymous Student Reflections (Simulated)</h3>
+                    <div class="space-y-3">
+                      ${ci.recentAnonymousNotes
+                        .map((n) => {
+                          const gLabel = appData.gradeBands.find((g) => g.id === n.gradeBand)?.label || n.gradeBand;
+                          return `
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600 mb-1">
+                                <span>Anonymous • ${escapeHtml(gLabel)} • ${escapeHtml(n.activityName)}</span>
+                                <span class="px-2 py-0.5 rounded-md bg-brand-100 text-brand-900">${escapeHtml(n.moodLabel)}</span>
+                              </div>
+                              <p class="text-sm text-slate-800">“${escapeHtml(n.comment)}”</p>
+                            </div>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                </div>
+              `
+              : ''
+          }
+
+          ${
+            state.teacherTab === 'add'
+              ? `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 max-w-2xl">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-50 text-brand-800 text-xs font-bold mb-2">
+                    In-Session Prototype Builder
+                  </span>
+                  <h2 class="text-xl font-bold text-slate-900">Add a Simulated Inclusive Activity</h2>
+                  <p class="text-sm text-slate-600 mt-1">
+                    Test adding a new activity record to the local sample library. It will immediately appear in both Teacher and Student views.
+                  </p>
+                  <form onsubmit="handleAddSimulatedActivity(event)" class="mt-5 space-y-4">
+                    <div>
+                      <label for="new-act-title" class="block text-sm font-bold text-slate-800 mb-1">Activity Title</label>
+                      <input
+                        id="new-act-title"
+                        required
+                        type="text"
+                        placeholder="e.g., Partner Balance & Stretch Circuit"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm min-h-[46px]"
+                      />
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label for="new-act-grade" class="block text-sm font-bold text-slate-800 mb-1">Primary Grade Band</label>
+                        <select id="new-act-grade" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-white min-h-[46px]">
+                          ${appData.gradeBands
+                            .map((g) => `<option value="${g.id}">${escapeHtml(g.label)}</option>`)
+                            .join('')}
+                        </select>
+                      </div>
+                      <div>
+                        <label for="new-act-focus" class="block text-sm font-bold text-slate-800 mb-1">Inclusion Focus</label>
+                        <input
+                          id="new-act-focus"
+                          required
+                          type="text"
+                          value="Adaptive & Cooperative"
+                          class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm min-h-[46px]"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label for="new-act-summary" class="block text-sm font-bold text-slate-800 mb-1">Brief Description</label>
+                      <textarea
+                        id="new-act-summary"
+                        required
+                        rows="2"
+                        placeholder="Describe the inclusive setup..."
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      ></textarea>
+                    </div>
+                    <div>
+                      <label for="new-act-mobility" class="block text-sm font-bold text-slate-800 mb-1">Mobility / Seated Adaptation</label>
+                      <input
+                        id="new-act-mobility"
+                        required
+                        type="text"
+                        placeholder="e.g., Seated chair or mat variation included at all stations"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm min-h-[46px]"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      class="px-6 py-3.5 rounded-2xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm min-h-[48px]"
+                    >
+                      Save Simulated Activity
+                    </button>
+                  </form>
+                </div>
+              `
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    function setTeacherTab(tab) {
+      state.teacherTab = tab;
+      renderApp();
+    }
+
+    function setSelectedGradeBand(gb) {
+      state.selectedGradeBand = gb;
+      renderApp();
+    }
+
+    function handleAddSimulatedActivity(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-act-title').value.trim();
+      const grade = document.getElementById('new-act-grade').value;
+      const focus = document.getElementById('new-act-focus').value.trim();
+      const summary = document.getElementById('new-act-summary').value.trim();
+      const mobility = document.getElementById('new-act-mobility').value.trim();
+
+      if (!title) return;
+
+      appData.activities.unshift({
+        id: 'act-' + Date.now(),
+        title,
+        gradeBands: [grade],
+        duration: '20 mins',
+        inclusionFocus: focus,
+        summary,
+        adaptations: {
+          mobility,
+          sensory: 'Visual cue cards and optional quiet zone available.',
+          pacing: 'Self-paced participation with no elimination.',
+        },
+        equipment: 'Standard adaptable gym equipment',
+        teacherNote: 'Added dynamically during prototype session (simulated record).',
+      });
+
+      state.teacherTab = 'activities';
+      state.selectedGradeBand = 'all';
+      renderApp();
+      showToast(`Added "${title}" to simulated activities.`);
+    }
+
+    /* -----------------------------------------------------------------------
+     * 4D. SCHOOL LEADER FLOW (AGGREGATED SCHOOL-WIDE INCLUSION PROGRESS)
+     * ----------------------------------------------------------------------- */
+    function renderLeaderView() {
+      const totalClasses = appData.schoolProgress.reduce((acc, g) => acc + g.simulatedClasses, 0);
+      const totalAdaptiveLessons = appData.schoolProgress.reduce((acc, g) => acc + g.adaptiveLessonsRun, 0);
+      const avgCheckInRate = Math.round(
+        appData.schoolProgress.reduce((acc, g) => acc + g.wellbeingCheckInRate, 0) /
+          appData.schoolProgress.length
+      );
+
+      return `
+        <div class="fade-in space-y-6">
+          <!-- Leader Header -->
+          <section class="bg-indigo-950 text-white rounded-3xl p-6 sm:p-8 shadow-sm">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-900 text-indigo-200 text-xs font-bold border border-indigo-700">
+              Simulated School Leader View • ${escapeHtml(appData.meta.schoolName)}
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">
+              School-Wide PE Inclusion &amp; Wellbeing Overview
+            </h1>
+            <p class="text-indigo-200 text-sm sm:text-base mt-1 max-w-2xl">
+              High-level progress across grade bands using anonymized, aggregated prototype indicators (${escapeHtml(appData.meta.termLabel)}).
+            </p>
+          </section>
+
+          <!-- Top KPI Summary Cards -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <span class="text-xs font-bold uppercase text-slate-500">Adaptive Lessons Run</span>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">${totalAdaptiveLessons}</p>
+              <span class="text-xs text-brand-700 font-semibold">Across ${totalClasses} simulated classes</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <span class="text-xs font-bold uppercase text-slate-500">Anonymous Check-In Rate</span>
+              <p class="text-3xl font-extrabold text-indigo-700 mt-1">${avgCheckInRate}%</p>
+              <span class="text-xs text-slate-500">Opt-in student participation</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <span class="text-xs font-bold uppercase text-slate-500">Belonging Comfort Index</span>
+              <p class="text-3xl font-extrabold text-brand-700 mt-1">${appData.anonymousCheckIns.averageInclusionRating} / 5.0</p>
+              <span class="text-xs text-slate-500">From ${appData.anonymousCheckIns.totalResponses} anonymous entries</span>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <span class="text-xs font-bold uppercase text-slate-500">Active Library Resources</span>
+              <p class="text-3xl font-extrabold text-slate-900 mt-1">${appData.activities.length + appData.wellbeingModules.length}</p>
+              <span class="text-xs text-slate-500">Activities &amp; wellbeing prompts</span>
+            </div>
+          </section>
+
+          <!-- Grade Band Equity Breakdown -->
+          <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Progress by Grade Band (Simulated)</h2>
+              <p class="text-sm text-slate-600 mt-0.5">
+                Tracks curriculum adoption of Universal Design adaptations and opt-in wellbeing prompts without student-level surveillance.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              ${appData.schoolProgress
+                .map(
+                  (row) => `
+                  <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/70">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                      <div>
+                        <h3 class="text-lg font-bold text-slate-900">${escapeHtml(row.gradeBandLabel)}</h3>
+                        <p class="text-xs text-slate-600 font-medium">Primary Focus: ${escapeHtml(row.topFocus)}</p>
+                      </div>
+                      <span class="inline-flex items-center px-3 py-1 rounded-xl bg-brand-100 text-brand-900 text-xs font-bold self-start">
+                        Comfort Score: ${row.inclusionComfortScore} / 5.0
+                      </span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between text-xs font-semibold text-slate-700">
+                        <span>Opt-In Wellbeing Check-In Coverage</span>
+                        <span>${row.wellbeingCheckInRate}%</span>
+                      </div>
+                      <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div
+                          class="h-full bg-brand-700 rounded-full transition-all duration-500"
+                          style="width: ${row.wellbeingCheckInRate}%"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 flex flex-wrap gap-4 text-xs text-slate-600 font-medium">
+                      <span>Simulated Classes: <strong>${row.simulatedClasses}</strong></span>
+                      <span>Adaptive Lessons Logged: <strong>${row.adaptiveLessonsRun}</strong></span>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // Initialize application on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNavHighlight();
+      renderApp();
+    });
+  </script>
+</body>
+</html>

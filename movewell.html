@@ -77,7 +77,7 @@
   <!-- ===================================================================== -->
   <!-- MAIN NAVIGATION SHELL                                                 -->
   <!-- ===================================================================== -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <header class="bg-white border-b border-slate-200 sm:sticky sm:top-0 z-30 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand / Home Return -->
       <button
@@ -159,7 +159,7 @@
         <button
           type="button"
           onclick="resetSimulatedData()"
-          class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[40px]"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 min-h-[44px]"
         >
           Reset Sample Data
         </button>
@@ -1133,7 +1133,7 @@
                   <button
                     type="button"
                     onclick="setSelectedGradeBand('all')"
-                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[40px] ${
+                    class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[44px] ${
                       state.selectedGradeBand === 'all'
                         ? 'bg-brand-700 text-white'
                         : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -1147,7 +1147,7 @@
                       <button
                         type="button"
                         onclick="setSelectedGradeBand('${gb.id}')"
-                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[40px] ${
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[44px] ${
                           state.selectedGradeBand === gb.id
                             ? 'bg-brand-700 text-white'
                             : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
@@ -1515,5 +1515,71 @@
       renderApp();
     });
   </script>
+<script>
+/* MoveWell journeys add-on. SIMULATED DATA ONLY. Paste just before </body>. Nothing is stored, logged or sent. */
+(() => {
+  const data = () => ({
+    access: { action: '', checked: false },
+    voice: { counts: { lead: 7, judged: 3, kit: 0, space: 0, period: 0 }, action: '', checked: false, sent: false },
+  });
+  let j = data();
+  const themes = { lead: 'Same few students always lead', judged: 'Fear of being judged', kit: 'Not enough equipment', space: 'A space feels unsafe', period: 'Discomfort during periods' };
+  const accessActions = ['Rotate playground space halfway through', 'Split equipment into equal sets', 'Rotate space and share equipment equally', 'Give girls turns as captain to lead sharing'];
+  const voiceActions = ['Rotating captain list; anyone may pass', 'Practise in small groups first; no one is forced to perform'];
+  // grade, group, students, minutes of 40, with equipment
+  const before = [[6, 'Girls', 20, 12, 8], [6, 'Boys', 20, 28, 16], [7, 'Girls', 20, 16, 10], [7, 'Boys', 20, 24, 14]];
+  const after = [[6, 'Girls', 20, 19, 15], [6, 'Boys', 20, 21, 16], [7, 'Girls', 20, 19, 13], [7, 'Boys', 20, 21, 14]];
+
+  const box = (title, body) => `<section class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"><h2 class="text-lg font-bold">${title}</h2>${body}</section>`;
+  const sim = '<p class="text-sm font-bold text-amber-800">Simulated data. A later check is not proof of impact.</p>';
+  const btn = (key, label) => `<button type="button" data-j="${key}" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-brand-700 text-white font-bold text-sm min-h-[48px]">${label}</button>`;
+  const select = (id, label, list) => `<label for="${id}" class="block text-sm font-bold">${label}</label><select id="${id}" class="w-full rounded-xl border border-slate-300 p-3 bg-white">${list.map(a => `<option>${a}</option>`).join('')}</select>`;
+  const gaps = rows => [6, 7].map(g => {
+    const [a, b] = rows.filter(r => r[0] === g);
+    return `Grade ${g}: ${Math.abs(a[3] - b[3])} min and ${Math.abs(a[4] / a[2] - b[4] / b[2]) * 100 + 0.5 | 0} points`;
+  }).join('; ');
+  const table = (rows, week) => `<p class="text-sm font-bold">${week}</p>` + rows.map(r => `<p class="text-sm border-b border-slate-100 py-1">Grade ${r[0]} ${r[1]}: <strong>${r[3]} of 40 min</strong> in main playground; <strong>${r[4]} of ${r[2]}</strong> had equipment</p>`).join('') + `<p class="text-sm">Gap, ${gaps(rows)}.</p>`;
+  const count = k => j.voice.counts[k] < 5 ? 'fewer than 5' : j.voice.counts[k];
+  const themeList = () => Object.keys(themes).filter(k => j.voice.counts[k] > 0).map(k => `<p class="text-sm">${themes[k]}: <strong>${count(k)}</strong></p>`).join('');
+  const voiceLater = 'Weeks 6–9: 7 different students led 8 captain turns (was 3).';
+
+  const teacher = () => box('Equal access (Grades 6 and 7)', sim + table(before, 'Week 1: the problem') +
+      (!j.access.action ? select('j-access', 'Choose a school action', accessActions) + btn('a', 'Record action')
+        : `<p class="text-sm"><strong>Action:</strong> ${j.access.action}</p>` + (j.access.checked ? table(after, 'Week 5: later check') : '<p class="text-sm">Not checked yet. Next: check the same measures after the action runs.</p>' + btn('ac', 'Add simulated Week 5 check')))) +
+    box('Student voice: anonymous themes', sim + themeList() + '<p class="text-sm">Leadership turns, Weeks 1–4: 3 different students led 8 captain turns.</p>' +
+      (!j.voice.action ? select('j-voice', 'School response to leadership turns', voiceActions) + btn('v', 'Record response')
+        : `<p class="text-sm"><strong>Response:</strong> ${j.voice.action}</p>` + (j.voice.checked ? `<p class="text-sm">${voiceLater}</p>` : '<p class="text-sm">Not checked yet. Next: count captain turns again.</p>' + btn('vc', 'Add simulated later check'))));
+
+  const card = (title, problem, action, later) => box(title, `<p class="text-sm"><strong>Problem:</strong> ${problem}</p><p class="text-sm"><strong>School action:</strong> ${action || 'None recorded yet. Record it in the Teacher view.'}</p><p class="text-sm"><strong>Later check:</strong> ${later}</p>`);
+  const leader = () => sim +
+    card('Equal access', `Week 1 gap between girls and boys. ${gaps(before)}.`, j.access.action, j.access.checked ? `Week 5 gap. ${gaps(after)}.` : 'Not checked yet.') +
+    card('Student voice', 'Theme: the same few students always lead. 3 students led 8 captain turns.', j.voice.action, j.voice.checked ? voiceLater : 'Not checked yet.');
+
+  const student = () => box('Step 4: Share a concern anonymously', '<p class="text-sm">This is a demo. Pick a made-up concern, not a real one. No name or account is needed. It is not counselling; to get help, speak to a trusted teacher.</p>' +
+    (j.voice.sent ? '<p class="text-sm font-bold" role="status">Added to the theme total.</p>' + btn('new', 'Clear this screen')
+      : select('j-concern', 'Choose a concern', Object.keys(themes).filter(k => k !== 'period' || state.studentGradeBand !== 'g3-5').map(k => themes[k])) + btn('s', 'Send anonymously')));
+
+  const oldStudent = renderStudentView, oldTeacher = renderTeacherView, oldLeader = renderLeaderView, oldRender = renderApp, oldReset = resetSimulatedData;
+  renderStudentView = () => { const h = oldStudent(), i = h.indexOf('<!-- Step 4'); return h.slice(0, i) + student() + '</div>'; };
+  renderTeacherView = () => `<div class="space-y-4 mb-6">${teacher()}</div>` + oldTeacher().replace('Recent Anonymous Student Reflections (Simulated)', 'Individual comments are hidden to protect students');
+  renderLeaderView = () => `<div class="space-y-4 mb-6">${leader()}</div>` + oldLeader();
+  renderApp = () => { appData.anonymousCheckIns.recentAnonymousNotes = []; oldRender(); };
+  resetSimulatedData = () => { j = data(); oldReset(); };
+
+  document.addEventListener('click', e => {
+    const k = e.target.dataset && e.target.dataset.j;
+    if (!k) return;
+    const val = id => document.getElementById(id).value;
+    if (k === 'a') j.access.action = val('j-access');
+    if (k === 'ac') j.access.checked = true;
+    if (k === 'v') j.voice.action = val('j-voice');
+    if (k === 'vc') j.voice.checked = true;
+    if (k === 's') { const c = val('j-concern'); j.voice.counts[Object.keys(themes).find(t => themes[t] === c)]++; j.voice.sent = true; }
+    if (k === 'new') j.voice.sent = false;
+    renderApp();
+  });
+  renderApp();
+})();
+</script>
 </body>
 </html>
